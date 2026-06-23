@@ -1,4 +1,4 @@
-import { Grid, GridItem, Show } from "@chakra-ui/react";
+import { Grid, GridItem} from "@chakra-ui/react";
 import "./App.css";
 import Navbar from "./components/Navbar";
 
@@ -11,7 +11,7 @@ function App() {
       }}
     >
       <GridItem area="nav">
-        <Navbar/>
+        <Navbar />
       </GridItem>
       <GridItem area="aside" bg="gold" hideBelow="lg">
         Aside
