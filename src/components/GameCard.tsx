@@ -12,11 +12,11 @@ const GameCard = ({ game }: Props) => {
   return (
     <Card.Root >
       <Image src={getCroppedImageUrl(game.background_image)} />
-      <Card.Body>
-        <Card.Header>
+      <Card.Body padding='10px'>
+        <Card.Header padding='10px'>
           <Heading fontSize="2xl">{game.name}</Heading>
         </Card.Header>
-        <CardBody>
+        <CardBody paddingInline='10px' paddingTop='4px'>
           <HStack justifyContent="space-between">
             <PlatformList platforms={game.platforms.map((p) => p.platform)} />
             <CriticScore score={game.metacritic} />
