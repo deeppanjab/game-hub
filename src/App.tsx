@@ -1,10 +1,13 @@
-import { Grid, GridItem} from "@chakra-ui/react";
+import { Grid, GridItem } from "@chakra-ui/react";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import GameGrid from "./components/GameGrid";
 import GameGenres from "./components/GameGenres";
+import { useState } from "react";
+import type { Genre } from "./hooks/useGenres";
 
 function App() {
+  const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
   return (
     <Grid
       templateAreas={{
@@ -12,18 +15,21 @@ function App() {
         lg: `"nav nav" "aside main"`,
       }}
       templateColumns={{
-        base: '1fr',
-        lg: '200px 1fr'
+        base: "1fr",
+        lg: "200px 1fr",
       }}
     >
       <GridItem area="nav">
         <Navbar />
       </GridItem>
       <GridItem area="aside" hideBelow="lg" paddingX={5}>
-        <GameGenres/>
+        <GameGenres
+          selectedGenre={selectedGenre} // Passes the current state object
+          onSelectGenre={(genre) => setSelectedGenre(genre)} // Passes the setter function
+        />
       </GridItem>
       <GridItem area="main">
-        <GameGrid></GameGrid>
+        <GameGrid selectedGenre={selectedGenre}></GameGrid>
       </GridItem>
     </Grid>
   );

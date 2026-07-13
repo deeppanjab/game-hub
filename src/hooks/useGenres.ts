@@ -1,11 +1,11 @@
 import useData from "./useData";
 
-export interface Genres{
+export interface Genre{
     id: number;
     name: string;
     image_background: string;
 }
 
-const Genres = () => useData<Genres>("/genres")
+const useGenre = () => useData<Genre>("/genres")
 
-export default Genres;
+export default useGenre;
