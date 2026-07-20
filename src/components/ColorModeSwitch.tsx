@@ -12,7 +12,7 @@ const ColorModeSwitch = () => {
           <Switch.Thumb />
         </Switch.Control>
       </Switch.Root>
-      <Text>Dark Mode</Text>
+      <Text textWrap="nowrap">Dark Mode</Text>
     </HStack>
   );
 };

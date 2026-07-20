@@ -9,12 +9,11 @@ import PlatformSelector from "./components/PlatformsSelector";
 import type { Platform } from "./hooks/useGames";
 import SortSelector from "./components/SortSelector";
 
-export interface GameQuery{
+export interface GameQuery {
   genre: Genre | null;
   platform: Platform | null;
-  sortOrder : string;
+  sortOrder: string;
 }
-
 
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
@@ -35,13 +34,23 @@ function App() {
       <GridItem area="aside" hideBelow="lg" paddingX={5}>
         <GameGenres
           selectedGenre={gameQuery.genre} // Passes the current state object
-          onSelectGenre={(genre) => setGameQuery({...gameQuery,genre})} // Passes the setter function
+          onSelectGenre={(genre) => setGameQuery({ ...gameQuery, genre })} // Passes the setter function
         />
       </GridItem>
       <GridItem area="main">
-        <HStack  paddingLeft={2} marginBottom={5}>
-          <PlatformSelector selectedPlatform={gameQuery.platform} onSelectPlatform={(platform)=> setGameQuery({...gameQuery ,platform})}/>
-          <SortSelector sortOrder={gameQuery.sortOrder} onSelectSortOrder={(sortOrder) => setGameQuery({...gameQuery, sortOrder})}/>
+        <HStack paddingLeft={2} marginBottom={5}>
+          <PlatformSelector
+            selectedPlatform={gameQuery.platform}
+            onSelectPlatform={(platform) =>
+              setGameQuery({ ...gameQuery, platform })
+            }
+          />
+          <SortSelector
+            sortOrder={gameQuery.sortOrder}
+            onSelectSortOrder={(sortOrder) =>
+              setGameQuery({ ...gameQuery, sortOrder })
+            }
+          />
         </HStack>
         <GameGrid gameQuery={gameQuery}></GameGrid>
       </GridItem>
