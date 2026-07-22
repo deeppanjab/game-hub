@@ -14,7 +14,7 @@ export interface GameQuery {
   genre: Genre | null;
   platform: Platform | null;
   sortOrder: string;
-  searchText : string;
+  searchText: string;
 }
 
 function App() {
@@ -29,9 +29,14 @@ function App() {
         base: "1fr",
         lg: "200px 1fr",
       }}
+      bg="bg"
+      color="fg"
+      minH="100vh"
     >
       <GridItem area="nav">
-        <Navbar onSearch={(searchText)=> setGameQuery({...gameQuery, searchText})}/>
+        <Navbar
+          onSearch={(searchText) => setGameQuery({ ...gameQuery, searchText })}
+        />
       </GridItem>
       <GridItem area="aside" hideBelow="lg" paddingX={5}>
         <GameGenres
@@ -41,7 +46,7 @@ function App() {
       </GridItem>
       <GridItem area="main">
         <Box paddingLeft={2}>
-          <GameHeading gameQuery={gameQuery}/>
+          <GameHeading gameQuery={gameQuery} />
           <HStack marginBottom={5}>
             <PlatformSelector
               selectedPlatform={gameQuery.platform}

@@ -1,9 +1,9 @@
 import { Menu, Button, Portal } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
 
-interface Props{
-  onSelectSortOrder: (sortOrder:string) => void;
-  sortOrder : string;
+interface Props {
+  onSelectSortOrder: (sortOrder: string) => void;
+  sortOrder: string;
 }
 
 const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
@@ -16,11 +16,18 @@ const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
     { value: "-rating", label: "Average rating" },
   ];
 
-  const currentSortOrder = sortOrders.find(order => order.value === sortOrder)
+  const currentSortOrder = sortOrders.find(
+    (order) => order.value === sortOrder,
+  );
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <Button variant="outline" size="sm">
+        <Button
+          variant="outline"
+          size="sm"
+          bg="bg.panel"
+          _hover={{ bg: "gray.600" }}
+        >
           Orders by: {currentSortOrder?.label || "Relevance"} <BsChevronDown />
         </Button>
       </Menu.Trigger>
@@ -28,12 +35,17 @@ const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
         <Menu.Positioner>
           <Menu.Content>
             {sortOrders.map((order) => (
-              <Menu.Item onClick={()=> onSelectSortOrder(order.value)} key={order.value} value={order.value}>
+              <Menu.Item
+                onClick={() => onSelectSortOrder(order.value)}
+                key={order.value}
+                value={order.value}
+              >
                 {order.label}
               </Menu.Item>
             ))}
           </Menu.Content>
-        </Menu.Positioner>/
+        </Menu.Positioner>
+        /
       </Portal>
     </Menu.Root>
   );
