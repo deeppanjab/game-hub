@@ -1,73 +1,80 @@
-# React + TypeScript + Vite
+# 🎮 Game Discovery App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive game discovery web application that lets users browse, search, and filter thousands of video games using the [RAWG Video Games Database API](https://rawg.io/apidocs). Built while following Mosh Hamedani's React course, with additional custom theming and enhancements.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Chakra UI](https://img.shields.io/badge/Chakra%20UI-v3-teal?logo=chakraui)
+![Vite](https://img.shields.io/badge/Vite-Build%20Tool-yellow?logo=vite)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- 🔍 **Search** games by title
+- 🎯 **Filter** by genre and platform
+- 📊 **Sort** by relevance, release date, popularity, name, and average rating
+- ⭐ Metacritic score badges and rating emoji indicators
+- 🌗 **Dark mode** support with a custom color theme
+- 📱 Fully responsive layout (mobile, tablet, desktop)
+- ⚡ Infinite data fetching with React Query
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- **React 19** + **TypeScript** — component architecture and type safety
+- **Chakra UI v3** — accessible, themeable component library
+- **React Query (TanStack Query)** — data fetching, caching, and pagination
+- **Axios** — API requests
+- **RAWG API** — game data source
+- **Vite** — fast build tooling and dev server
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📸 Preview
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+*(Add a screenshot or GIF of the app here)*
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🚀 Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
+- Node.js 18+
+- A free [RAWG API key](https://rawg.io/apidocs)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/deeppanjab/<repo-name>.git
+cd <repo-name>
+
+# Install dependencies
+npm install
+
+# Add your RAWG API key
+echo "VITE_API_KEY=your_rawg_api_key_here" > .env
+
+# Run the dev server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app will be available at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📂 Project Structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/     # UI components (GameCard, GameGrid, Navbar, selectors, etc.)
+├── hooks/          # Custom hooks for data fetching (useGames, useGenres, usePlatforms)
+├── services/       # API client and helper services
+├── theme.ts        # Custom Chakra UI theme (colors, tokens, dark mode)
+└── App.tsx         # Root layout and state management
+```
+
+## 🎨 Theming
+
+This project uses a custom Chakra UI v3 theme with a hand-picked gray color scale and semantic tokens for consistent light/dark mode styling across components (backgrounds, panels, borders).
+
+## 📚 Credits
+
+- Built following [Mosh Hamedani's React Course](https://codewithmosh.com/)
+- Game data provided by [RAWG.io](https://rawg.io/)
+
+## 📄 License
+
+This project is for educational/portfolio purposes.
